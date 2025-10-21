@@ -1,9 +1,18 @@
 import React from "react";
 import { FaEye, FaStar, FaShareAlt, FaRegBookmark } from "react-icons/fa";
+import { Link } from "react-router";
 
 const NewsCard = ({ news }) => {
-  const { title, author, thumbnail_url, details, rating, total_view, tags } =
-    news;
+  const {
+    id,
+    title,
+    author,
+    thumbnail_url,
+    details,
+    rating,
+    total_view,
+    tags,
+  } = news;
 
   const date = new Date(author.published_date).toLocaleDateString("en-GB");
 
@@ -41,10 +50,14 @@ const NewsCard = ({ news }) => {
       <div className="card-body">
         <h2 className="card-title text-lg font-bold">{title}</h2>
         <p className="text-gray-600 text-sm">
-          {details.length > 180 ? details.slice(0, 180) + "..." : details}
+          {details.slice(0, 200)}...
+          <Link
+            to={`/news-details/${id}`}
+            className="text-primary font-semibold cursor-pointer hover:underline"
+          >
+            Read More
+          </Link>
         </p>
-
-       
 
         <div className="flex items-center justify-between mt-4 text-sm text-gray-600">
           <div className="flex items-center gap-1 text-orange-500">
