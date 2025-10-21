@@ -7,7 +7,10 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  updateProfile,
 } from "firebase/auth";
+
+
 
 const auth = getAuth(app);
 const AuthProvider = ({ children }) => {
@@ -26,6 +29,10 @@ const AuthProvider = ({ children }) => {
     return signInWithEmailAndPassword(auth, email, password);
 
   };
+
+  const updateUser = (updateData) =>{
+    return updateProfile(auth. currentUser, updateData);
+  }
 
   const logOut = () => {
     return signOut(auth);
@@ -49,7 +56,7 @@ const AuthProvider = ({ children }) => {
     signIn,
     loading,
     setLoading,
-    
+    updateUser,
 
   };
 
